@@ -7,7 +7,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import './estilos.css';
 import { registerSW } from 'virtual:pwa-register';
-import { configurado, auth, entrarConGoogle, salir, onAuthStateChanged, getRedirectResult } from './firebase.js';
+import { configurado, auth, entrarConGoogle, salir, permitido, onAuthStateChanged, getRedirectResult } from './firebase.js';
 import { storeFirebase, storeLocal } from './datos.js';
 import { aplicarModo, mostrarCargando, mostrarLogin, mostrarSetup, montarApp } from './app.js';
 
@@ -15,7 +15,7 @@ import { aplicarModo, mostrarCargando, mostrarLogin, mostrarSetup, montarApp } f
 registerSW({ immediate: true });
 
 const root = document.getElementById('root');
-let store = null, vista = null;
+let store = null, vista = null, aviso = null;
 aplicarModo('auto');
 
 function abrir(st, opciones) {
@@ -51,7 +51,13 @@ if (!configurado) {
   getRedirectResult(auth).catch(e => pedirLogin('No se pudo entrar: ' + (e.code || e.message)));
   onAuthStateChanged(auth, usuario => {
     if (store) { store.cerrar(); store = null; vista = null; }
-    if (!usuario) { pedirLogin(); return; }
+    if (!usuario) { pedirLogin(aviso || undefined); aviso = null; return; }
+    // App privada: si entra otra cuenta de Google, se cierra la sesión sin abrir nada
+    if (!permitido(usuario)) {
+      aviso = `Esta app es privada. ${usuario.email || 'Esa cuenta'} no tiene acceso.`;
+      salir();
+      return;
+    }
     const st = storeFirebase(usuario.uid, alCambiar, e => {
       if (e.code === 'permission-denied') pedirLogin('Firebase rechazó el acceso. Revisa que pegaste las reglas de firestore.rules.');
     });

@@ -1,10 +1,13 @@
 rules_version = '2';
 
-// Cada persona solo puede leer y escribir sus propios datos.
+// Solo la cuenta theteacher2017@gmail.com puede leer y escribir, y solo sus propios datos.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /usuarios/{uid}/{documento=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email == 'theteacher2017@gmail.com'
+        && request.auth.token.email_verified == true;
     }
   }
 }

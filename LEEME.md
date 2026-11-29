@@ -38,7 +38,7 @@ No necesitas Firebase para publicar. El orden más cómodo es:
 2. **Crear un proyecto** → nombre `mis-lucas` → Google Analytics desactivado → Crear.
 3. Menú **Compilación → Authentication → Comenzar**. En «Método de acceso» elige **Google**, actívalo, pon tu correo de asistencia y guarda.
 4. Menú **Compilación → Firestore Database → Crear base de datos**.
-   - Ubicación: `southamerica-east1 (São Paulo)`, que es la más cercana a Lima.
+   - Ubicación: `southamerica-west1 (Santiago)`, la más cercana a Lima.
    - Modo: **producción**.
 5. En Firestore, pestaña **Reglas**: borra lo que haya, pega el contenido del archivo `firestore.rules` de esta carpeta y toca **Publicar**.
 6. Engranaje ⚙ → **Configuración del proyecto** → «Tus apps» → ícono web `</>` → apodo `Mis Lucas` → Registrar app. No marques Firebase Hosting.
@@ -80,7 +80,7 @@ Netlify ve el cambio en GitHub y vuelve a publicar solo, en uno o dos minutos. E
 | `src/app.js` | Pantallas, cálculos de ciclos, sobres, metas y reparto |
 | `src/datos.js` | Dónde se guardan los datos: Firebase o modo prueba |
 | `src/firebase.js` | Conexión con Firebase y entrada con Google |
-| `src/firebase-config.js` | **Aquí pegas tu configuración** |
+| `src/firebase-config.js` | Configuración de Firebase y **el único correo que puede entrar** (`correosPermitidos`) |
 | `src/estilos.css` | El diseño negro y oro, la tarjeta y las animaciones |
 | `src/main.js` | Arranque: entrada, primera vez y la app |
 | `firestore.rules` | Reglas de seguridad para pegar en Firebase |
@@ -96,3 +96,12 @@ usuarios/{tu-id}/metas/{id}         nombre, meta, aporte por sueldo, para cuánd
 ```
 
 El saldo de cada meta no se guarda aparte: se calcula sumando sus movimientos, así nunca se descuadra.
+
+## App privada
+
+Solo puede entrar **theteacher2017@gmail.com**. Hay dos candados:
+
+1. **En la app:** si alguien entra con otra cuenta de Google, la app cierra su sesión y le dice que es privada.
+2. **En la base de datos:** las reglas de Firestore solo dejan leer y escribir a ese correo, y solo sus propios datos.
+
+Para cambiar el correo, edita `correosPermitidos` en `src/firebase-config.js` y el correo en `firestore.rules`. Después pega las reglas en Firebase (Firestore → Reglas → Publicar) y sube el cambio con `git push`.
