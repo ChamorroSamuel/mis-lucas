@@ -21,6 +21,17 @@ En modo prueba los datos se guardan solo en ese navegador. Sirve para ver que to
 
 La app **no mueve plata ni se conecta a tu banco**. Tú haces las transferencias y la app las anota. Cada ciclo va del sueldo de fin de mes al siguiente: el sueldo del 30 de noviembre paga diciembre.
 
+## En qué orden
+
+No necesitas Firebase para publicar. El orden más cómodo es:
+
+1. **GitHub:** el código queda en tu repositorio privado `mis-lucas`.
+2. **Netlify conectado a GitHub** (paso 4): la app queda publicada. Mientras no haya Firebase abre en modo prueba.
+3. **Firebase** (paso 3): pegas tu configuración y subes el cambio. Netlify vuelve a publicar solo.
+4. Agregas tu dirección de Netlify en Firebase (paso 4.5). Desde ahí ya puedes **entrar con Google**.
+
+«Entrar con Google» solo funciona cuando están hechos los pasos 3 y 4.
+
 ## 3. Conectar Firebase (gratis, unos 10 minutos)
 
 1. Entra a https://console.firebase.google.com con tu cuenta de Google.
@@ -35,13 +46,13 @@ La app **no mueve plata ni se conecta a tu banco**. Tú haces las transferencias
 
 Esos datos no son secretos: solo identifican tu proyecto. La seguridad la dan las reglas del paso 5, que solo dejan a tu cuenta leer y escribir tus datos.
 
-## 4. Publicarla en Netlify (gratis)
+## 4. Publicarla en Netlify, conectada a GitHub (gratis)
 
-1. Crea tu cuenta en https://app.netlify.com. Puedes entrar con tu Google.
-2. En la terminal, dentro de esta carpeta: `npm run build`. Se crea la carpeta `dist`.
-3. En Netlify: **Add new project → Deploy manually** y arrastra la carpeta `dist`.
-4. En **Project configuration → Change project name** ponle un nombre, por ejemplo `mis-lucas-tuyo`. Tu dirección queda así: `https://mis-lucas-tuyo.netlify.app`.
-5. De vuelta en Firebase: **Authentication → Configuración → Dominios autorizados → Agregar dominio** y pon `mis-lucas-tuyo.netlify.app`. Sin esto, «Entrar con Google» no funciona.
+1. Crea tu cuenta en https://app.netlify.com. Puedes entrar con tu GitHub.
+2. **Add new project → Import an existing project → GitHub**. Autoriza a Netlify y elige el repositorio `mis-lucas`. Como es privado, dale permiso a ese repositorio.
+3. Netlify lee `netlify.toml` y llena solo los campos: comando `npm run build` y carpeta `dist`. Toca **Deploy**.
+4. En **Project configuration → Change project name** ponle un nombre, por ejemplo `mis-lucas-samuel`. Tu dirección queda así: `https://mis-lucas-samuel.netlify.app`.
+5. Cuando tengas Firebase: **Authentication → Configuración → Dominios autorizados → Agregar dominio** y pon esa dirección sin `https://`. Sin esto, «Entrar con Google» no funciona.
 
 ## 5. Instalarla en el celular
 
@@ -52,10 +63,15 @@ La primera vez entras con Google y eliges **Empezar con mis datos**. Se cargan t
 
 ## 6. Cuando cambies algo
 
-1. `npm run build`.
-2. En Netlify, entra a tu proyecto → **Deploys** → arrastra otra vez la carpeta `dist`.
+En la terminal, dentro de esta carpeta:
 
-El celular se actualiza solo la próxima vez que abras la app.
+```
+git add -A
+git commit -m "Lo que cambiaste"
+git push
+```
+
+Netlify ve el cambio en GitHub y vuelve a publicar solo, en uno o dos minutos. El celular se actualiza la próxima vez que abras la app.
 
 ## Archivos
 
